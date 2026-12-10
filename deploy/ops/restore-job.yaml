@@ -1,0 +1,32 @@
+# Template: scripts/restore.sh substitutes ${NAMESPACE} and ${BACKUP_FILE}, then applies it.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: db-restore-
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app.kubernetes.io/component: restore, app.kubernetes.io/part-of: uptime-monitor}
+    spec:
+      restartPolicy: Never
+      securityContext: {runAsUser: 70, runAsGroup: 70, fsGroup: 70, runAsNonRoot: true}
+      containers:
+        - name: pg-restore
+          image: postgres:16-alpine
+          env:
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: uptime-secrets, key: POSTGRES_PASSWORD}}
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              pg_restore -h db -U monitor -d monitor --clean --if-exists --no-owner "/backup/${BACKUP_FILE}"
+              echo "RESTORED=${BACKUP_FILE}"
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: backup, mountPath: /backup, readOnly: true}]
+      volumes:
+        - name: backup
+          persistentVolumeClaim: {claimName: db-backups}

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: uptime-staging
+resources:
+  - ../../base
+  - sealed-secret.yaml   # created by scripts/seal-secrets.sh
+labels:
+  - pairs: {app.kubernetes.io/instance: staging}
+images:
+  - name: ghcr.io/warrytheguide/uptime-monitor
+    newTag: unset   # CI (staging) / promote workflow (prod) rewrites this line
+replicas:
+  - {name: uptime-api, count: 1}
+  - {name: uptime-worker, count: 1}
+patches:
+  - target: {kind: Ingress, name: uptime-api}
+    patch: |-
+      - {op: replace, path: /spec/rules/0/host, value: staging.localtest.me}

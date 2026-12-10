@@ -1,0 +1,38 @@
+name: promote-to-prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to release to production (e.g. sha-1a2b3c4)"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: read
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: {registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}"}
+      - name: The image must exist
+        run: docker buildx imagetools inspect ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+      - name: Open a pull request that changes the prod tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          branch="promote/$TAG"
+          sed -i "s|newTag: .*|newTag: $TAG|" deploy/overlays/prod/kustomization.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "prod: release $TAG"
+          git push origin "$branch"
+          gh pr create --title "Release $TAG to production" \
+            --body "Changes the prod image tag. Merging this PR deploys it (Argo CD)." \
+            --base main --head "$branch"

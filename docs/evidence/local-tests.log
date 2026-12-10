@@ -1,0 +1,96 @@
+docker compose --profile test run --rm --build tests
+ Container uptime-monitor-testdb-1  Creating
+ Container uptime-monitor-testdb-1  Created
+ Container uptime-monitor-testdb-1  Starting
+ Container uptime-monitor-testdb-1  Started
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "default" instance using docker driver
+
+#1 [tests internal] load build definition from Dockerfile
+#1 transferring dockerfile: 707B 0.0s done
+#1 DONE 0.0s
+
+#2 [tests internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.5s
+
+#3 [tests internal] load .dockerignore
+#3 transferring context: 104B 0.0s done
+#3 DONE 0.0s
+
+#4 [tests base 1/4] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#4 DONE 0.0s
+
+#5 [tests internal] load build context
+#5 transferring context: 21.64kB 0.1s done
+#5 DONE 0.1s
+
+#6 [tests test 1/3] COPY requirements-dev.txt .
+#6 CACHED
+
+#7 [tests base 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [tests base 3/4] COPY requirements.txt .
+#8 CACHED
+
+#9 [tests base 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [tests test 2/3] RUN pip install --no-cache-dir -r requirements-dev.txt
+#10 CACHED
+
+#11 [tests test 3/3] COPY . .
+#11 DONE 0.0s
+
+#12 [tests] exporting to image
+#12 exporting layers 0.0s done
+#12 writing image sha256:20062e6aef917d453f482fb02acaca3abc0833164a4a83eb3dc4aeab7a00116d done
+#12 naming to docker.io/library/uptime-monitor-tests done
+#12 DONE 0.1s
+
+#13 [tests] resolving provenance for metadata file
+#13 DONE 0.0s
+All checks passed!
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python3.13
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 27 items
+
+tests/test_integration.py::test_migrations_are_idempotent PASSED         [  3%]
+tests/test_integration.py::test_api_create_read_delete PASSED            [  7%]
+tests/test_integration.py::test_api_rejects_bad_input PASSED             [ 11%]
+tests/test_integration.py::test_readiness_fails_without_database PASSED  [ 14%]
+tests/test_integration.py::test_incident_lifecycle PASSED                [ 18%]
+tests/test_integration.py::test_claimed_monitor_is_not_given_to_a_second_worker PASSED [ 22%]
+tests/test_integration.py::test_crashed_worker_lease_expires_and_stale_result_is_ignored PASSED [ 25%]
+tests/test_integration.py::test_webhook_failure_is_retried_in_order PASSED [ 29%]
+tests/test_integration.py::test_notification_gives_up_after_max_attempts PASSED [ 33%]
+tests/test_integration.py::test_metrics_reflect_state PASSED             [ 37%]
+tests/test_integration.py::test_metrics_lag_grows_when_worker_is_missing PASSED [ 40%]
+tests/test_unit.py::test_private_addresses_are_rejected[127.0.0.1] PASSED [ 44%]
+tests/test_unit.py::test_private_addresses_are_rejected[10.0.0.5] PASSED [ 48%]
+tests/test_unit.py::test_private_addresses_are_rejected[192.168.1.1] PASSED [ 51%]
+tests/test_unit.py::test_private_addresses_are_rejected[169.254.169.254] PASSED [ 55%]
+tests/test_unit.py::test_private_addresses_are_rejected[::1] PASSED      [ 59%]
+tests/test_unit.py::test_malformed_urls_are_rejected[ftp://example.com] PASSED [ 62%]
+tests/test_unit.py::test_malformed_urls_are_rejected[file:///etc/passwd] PASSED [ 66%]
+tests/test_unit.py::test_malformed_urls_are_rejected[http://] PASSED     [ 70%]
+tests/test_unit.py::test_malformed_urls_are_rejected[http://u:p@host] PASSED [ 74%]
+tests/test_unit.py::test_malformed_urls_are_rejected[None] PASSED        [ 77%]
+tests/test_unit.py::test_public_address_is_accepted PASSED               [ 81%]
+tests/test_unit.py::test_incident_opens_only_at_threshold_and_only_once PASSED [ 85%]
+tests/test_unit.py::test_recovery_resolves_and_single_failure_does_not_flap PASSED [ 88%]
+tests/test_unit.py::test_check_healthy_and_broken_target PASSED          [ 92%]
+tests/test_unit.py::test_check_connection_error PASSED                   [ 96%]
+tests/test_unit.py::test_check_blocks_private_target PASSED              [100%]
+
+============================== 27 passed in 1.59s ==============================
+docker compose --profile test rm -sf testdb
+ Container uptime-monitor-testdb-1  Stopping
+ Container uptime-monitor-testdb-1  Stopped
+Going to remove uptime-monitor-testdb-1
+ Container uptime-monitor-testdb-1  Removing
+ Container uptime-monitor-testdb-1  Removed

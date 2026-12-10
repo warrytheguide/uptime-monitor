@@ -1,0 +1,56 @@
+# SLIs, SLOs and alerts (definitions: docs/slo.md). Defined once, for all environments.
+# max by (namespace) is used because the API runs with several replicas that all report the same values.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: uptime-slo
+  namespace: monitoring
+spec:
+  groups:
+    - name: uptime-sli
+      interval: 30s
+      rules:
+        - record: uptime:check_lag_ok
+          expr: max by (namespace) (uptime_monitor_check_lag_seconds) < bool 30
+        - record: uptime:api_available
+          expr: max by (namespace) (up{job="uptime-api"})
+        - record: uptime:notification_delivery_ratio
+          expr: |
+            max by (namespace) (uptime_monitor_notifications_total{state="sent"})
+            / (max by (namespace) (uptime_monitor_notifications_total{state="sent"})
+               + max by (namespace) (uptime_monitor_notifications_total{state="failed"}))
+    - name: uptime-alerts
+      rules:
+        - alert: UptimeWorkerStalled
+          expr: max by (namespace) (uptime_monitor_check_lag_seconds) > 60
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: "No checks are being executed in {{ $labels.namespace }} (worker down or stuck)"
+            runbook: docs/runbook.md#worker-nem-ellenoriz
+        - alert: UptimeApiDown
+          expr: uptime:api_available == 0
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: "The API of {{ $labels.namespace }} is not reachable by Prometheus"
+            runbook: docs/runbook.md#api-nem-elerheto
+        - alert: UptimeAvailabilityFastBurn
+          # 99.5% SLO: burning the error budget 14.4x faster than allowed over 1 hour
+          expr: (1 - avg_over_time(uptime:api_available[1h])) > 14.4 * 0.005
+          for: 5m
+          labels: {severity: critical}
+          annotations:
+            summary: "Availability SLO budget burns fast in {{ $labels.namespace }}"
+        - alert: UptimeNotificationsFailing
+          expr: max by (namespace) (increase(uptime_monitor_notifications_total{state="failed"}[30m])) > 0
+          labels: {severity: warning}
+          annotations:
+            summary: "Notifications were given up on in {{ $labels.namespace }} (webhook broken?)"
+            runbook: docs/runbook.md#ertesitesek-nem-mennek-ki
+        - alert: UptimeNotificationBacklog
+          expr: max by (namespace) (uptime_monitor_notifications_total{state="pending"}) > 10
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: "More than 10 pending notifications in {{ $labels.namespace }}"

@@ -1,0 +1,75 @@
+x-app: &app
+  image: uptime-monitor:local
+  pull_policy: never           # built locally by the migrate service
+  environment:
+    DATABASE_URL: postgresql://monitor:${POSTGRES_PASSWORD:?run "make env" first}@db:5432/monitor
+    API_KEY: ${API_KEY:?run "make env" first}
+    ALLOW_PRIVATE_TARGETS: "1"   # local demo only, the demo target is on a private network
+    WEBHOOK_URL: ${WEBHOOK_URL:-http://demo-target:9000/webhook}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run "make env" first}
+      POSTGRES_DB: monitor
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "monitor"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *app
+    build:
+      context: .
+      target: runtime
+    command: ["python", "-m", "monitor.migrate"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "monitor.worker"]
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  demo-target:
+    <<: *app
+    command: ["python", "-m", "tools.demo_target"]
+    ports: ["127.0.0.1:9000:9000"]
+
+  testdb:
+    image: postgres:16-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_PASSWORD: test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      retries: 20
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql://postgres:test@testdb:5432/postgres
+      CI: "1"
+    depends_on:
+      testdb: {condition: service_healthy}
+
+volumes:
+  pgdata:
