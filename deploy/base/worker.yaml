@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uptime-worker
+  labels:
+    app.kubernetes.io/name: uptime-worker
+    app.kubernetes.io/part-of: uptime-monitor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: uptime-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: uptime-worker
+        app.kubernetes.io/component: worker
+        app.kubernetes.io/part-of: uptime-monitor
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+      - name: migrate
+        image: ghcr.io/warrytheguide/uptime-monitor
+        command:
+        - python
+        - -m
+        - monitor.migrate
+        envFrom:
+        - secretRef:
+            name: uptime-secrets
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+      containers:
+      - name: worker
+        image: ghcr.io/warrytheguide/uptime-monitor
+        command:
+        - python
+        - -m
+        - monitor.worker
+        envFrom:
+        - secretRef:
+            name: uptime-secrets
+        resources:
+          requests:
+            cpu: 25m
+            memory: 64Mi
+          limits:
+            memory: 192Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL

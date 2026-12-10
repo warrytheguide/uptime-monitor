@@ -1,0 +1,139 @@
+# /metrics is deliberately not routed through the ingress (see the Ingress paths).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uptime-api
+  labels:
+    app.kubernetes.io/name: uptime-api
+    app.kubernetes.io/part-of: uptime-monitor
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: uptime-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: uptime-api
+        app.kubernetes.io/component: api
+        app.kubernetes.io/part-of: uptime-monitor
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+      - name: migrate
+        image: ghcr.io/warrytheguide/uptime-monitor
+        command:
+        - python
+        - -m
+        - monitor.migrate
+        envFrom:
+        - secretRef:
+            name: uptime-secrets
+            optional: false
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+      containers:
+      - name: api
+        image: ghcr.io/warrytheguide/uptime-monitor
+        ports:
+        - name: http
+          containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: uptime-secrets
+            optional: false
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: uptime-api
+  labels:
+    app.kubernetes.io/name: uptime-api
+    app.kubernetes.io/part-of: uptime-monitor
+spec:
+  selector:
+    app.kubernetes.io/name: uptime-api
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: uptime-api
+spec:
+  rules:
+  - host: HOST_PLACEHOLDER
+    http:
+      paths:
+      - path: /
+        pathType: Exact
+        backend:
+          service:
+            name: uptime-api
+            port:
+              name: http
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: uptime-api
+            port:
+              name: http
+      - path: /healthz
+        pathType: Exact
+        backend:
+          service:
+            name: uptime-api
+            port:
+              name: http
+      - path: /readyz
+        pathType: Exact
+        backend:
+          service:
+            name: uptime-api
+            port:
+              name: http

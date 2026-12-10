@@ -1,0 +1,100 @@
+worker-1  | {"ts": "2026-12-10T12:48:23.847742+00:00", "level": "INFO", "logger": "worker", "msg": "worker started", "version": "dev"}
+worker-1  | {"ts": "2026-12-10T12:49:56.921968+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 3, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:01.929603+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:06.938722+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:11.947427+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:16.956468+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:21.968129+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 2, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:26.976962+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:31.984259+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:36.993282+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:42.003315+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": "down"}
+worker-1  | {"ts": "2026-12-10T12:50:42.008729+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 1}
+worker-1  | {"ts": "2026-12-10T12:50:47.017497+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:50:52.026615+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": "up"}
+worker-1  | {"ts": "2026-12-10T12:50:52.031605+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 2}
+worker-1  | {"ts": "2026-12-10T12:50:57.042247+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:02.050495+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:07.058741+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:12.068175+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:17.077467+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:22.086654+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": "down"}
+worker-1  | {"ts": "2026-12-10T12:51:22.091474+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 3}
+worker-1  | {"ts": "2026-12-10T12:51:27.100038+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:32.107858+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": "up"}
+worker-1  | {"ts": "2026-12-10T12:51:32.112590+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 4}
+worker-1  | {"ts": "2026-12-10T12:51:37.121201+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:42.130428+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:47.139289+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:52.147775+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:51:57.156529+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:02.164090+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": "down"}
+worker-1  | {"ts": "2026-12-10T12:52:02.169038+00:00", "level": "WARNING", "logger": "worker", "msg": "notification failed", "notification_id": 5, "attempt": 1, "gave_up": false}
+worker-1  | {"ts": "2026-12-10T12:52:07.177281+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:07.182160+00:00", "level": "WARNING", "logger": "worker", "msg": "notification failed", "notification_id": 5, "attempt": 2, "gave_up": false}
+worker-1  | {"ts": "2026-12-10T12:52:12.191912+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:17.201158+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:17.206018+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 5}
+worker-1  | {"ts": "2026-12-10T12:52:22.215090+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:27.225219+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 2, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:32.234250+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:37.245334+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:41.949121+00:00", "level": "INFO", "logger": "worker", "msg": "worker started", "version": "dev"}
+worker-1  | {"ts": "2026-12-10T12:52:42.968788+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 3, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:47.981403+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:52.993102+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:52:58.003046+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:03.021822+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:08.030507+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:13.044561+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:18.054447+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:23.063231+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:28.072173+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:33.081093+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:38.089875+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:43.099096+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:48.108598+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:53.117401+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:53:58.126882+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:03.134342+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:08.143941+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:13.152699+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:18.162366+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:23.170992+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:28.180364+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:33.188488+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:38.198844+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:43.207672+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:48.217450+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:53.226000+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:54:58.235435+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:03.243479+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:08.252987+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:13.262535+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:18.271730+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:23.280530+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:28.290068+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:33.297544+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:38.307073+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:43.315791+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:48.324547+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:53.333624+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:55:58.342454+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:03.350260+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:08.359714+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:13.368734+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:18.378047+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:23.386461+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:28.409353+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": false, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:33.417264+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": "up"}
+worker-1  | {"ts": "2026-12-10T12:56:33.422222+00:00", "level": "INFO", "logger": "worker", "msg": "notification sent", "notification_id": 6}
+worker-1  | {"ts": "2026-12-10T12:56:38.431209+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:43.441003+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:48.449711+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:53.458697+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:56:58.468120+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:57:03.475709+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:57:08.484669+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:57:13.493466+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:57:18.503475+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}
+worker-1  | {"ts": "2026-12-10T12:57:23.512072+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 1, "event": null}

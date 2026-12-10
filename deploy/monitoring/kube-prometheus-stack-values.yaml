@@ -1,0 +1,17 @@
+# Local single-node cluster: keep the footprint small, drop k3s-incompatible scrape targets.
+kubeEtcd: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeProxy: {enabled: false}
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    serviceMonitorSelectorNilUsesHelmValues: false   # pick up ServiceMonitors of all namespaces
+    ruleSelectorNilUsesHelmValues: false
+    resources: {requests: {cpu: 100m, memory: 400Mi}, limits: {memory: 1Gi}}
+grafana:
+  # Reachable only through "kubectl port-forward"; the default admin password is therefore acceptable locally.
+  sidecar:
+    dashboards: {searchNamespace: ALL}
+  additionalDataSources:
+    - {name: Loki, uid: loki, type: loki, access: proxy, url: "http://loki.logging:3100"}
