@@ -94,6 +94,9 @@ jobs:
           exit-code: "1"
           format: table
           output: trivy-image.txt
+      - name: Show vulnerability report
+        if: always()
+        run: cat trivy-image.txt || true
       - name: Misconfiguration scan (report only)
         if: always()
         uses: aquasecurity/trivy-action@v0.36.0
