@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Encrypted SealedSecret manifests are meant to be stored in Git"
+paths = ['''deploy/overlays/[a-z]+/sealed-secret\.yaml''']
