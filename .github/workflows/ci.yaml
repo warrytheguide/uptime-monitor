@@ -33,7 +33,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -v --junitxml=junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: test-report, path: junit.xml}
 
@@ -59,7 +59,7 @@ jobs:
             kubectl kustomize deploy/overlays/$env > rendered-$env.yaml
             ./kubeconform -strict -summary -ignore-missing-schemas rendered-$env.yaml
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: rendered-manifests, path: rendered-*.yaml}
 
   image:
@@ -111,7 +111,7 @@ jobs:
           format: spdx-json
           output-file: sbom.spdx.json
           artifact-name: sbom.spdx.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: security-reports
