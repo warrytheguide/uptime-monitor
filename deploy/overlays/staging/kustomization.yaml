@@ -8,7 +8,7 @@ labels:
   - pairs: {app.kubernetes.io/instance: staging}
 images:
   - name: ghcr.io/warrytheguide/uptime-monitor
-    newTag: unset   # CI (staging) / promote workflow (prod) rewrites this line
+    newTag: sha-4156c75
 replicas:
   - {name: uptime-api, count: 1}
   - {name: uptime-worker, count: 1}
