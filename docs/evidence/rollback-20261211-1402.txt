@@ -1,0 +1,56 @@
+[13:02:22] 0. State before the drill: image tag sha-b8390c8
+NAME                          READY   STATUS    RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running   0          2m28s
+[13:02:22] ingress /healthz: HTTP 200
+[13:02:22] 1. Push a broken release (image tag that does not exist)
+[13:02:34] after 10s
+NAME                          READY   STATUS              RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running             0          2m40s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ErrImagePull   0          8s
+[13:02:34] ingress /healthz: HTTP 200
+[13:02:44] after 20s
+NAME                          READY   STATUS                  RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running                 0          2m50s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ImagePullBackOff   0          18s
+[13:02:44] ingress /healthz: HTTP 200
+[13:02:54] after 30s
+NAME                          READY   STATUS                  RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running                 0          3m
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ImagePullBackOff   0          28s
+[13:02:55] ingress /healthz: HTTP 200
+[13:03:05] after 41s
+NAME                          READY   STATUS              RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running             0          3m11s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ErrImagePull   0          39s
+[13:03:05] ingress /healthz: HTTP 200
+[13:03:15] after 51s
+NAME                          READY   STATUS                  RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running                 0          3m21s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ImagePullBackOff   0          49s
+[13:03:15] ingress /healthz: HTTP 200
+[13:03:25] after 61s
+NAME                          READY   STATUS                  RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running                 0          3m31s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ImagePullBackOff   0          59s
+[13:03:25] ingress /healthz: HTTP 200
+[13:03:35] after 71s
+NAME                          READY   STATUS              RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running             0          3m41s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ErrImagePull   0          69s
+[13:03:35] ingress /healthz: HTTP 200
+[13:03:45] after 81s
+NAME                          READY   STATUS                  RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running                 0          3m51s
+uptime-api-6f9d7696b4-45gjk   0/1     Init:ImagePullBackOff   0          79s
+[13:03:45] ingress /healthz: HTTP 200
+9s          Normal    BackOff                 pod/uptime-worker-785fd4654b-t2nh8    Back-off pulling image "ghcr.io/warrytheguide/uptime-monitor:sha-0000000"
+9s          Warning   Failed                  pod/uptime-worker-785fd4654b-t2nh8    Error: ImagePullBackOff
+6s          Normal    BackOff                 pod/uptime-api-6f9d7696b4-45gjk       Back-off pulling image "ghcr.io/warrytheguide/uptime-monitor:sha-0000000"
+6s          Warning   Failed                  pod/uptime-api-6f9d7696b4-45gjk       Error: ImagePullBackOff
+[13:03:45] 2. Roll back with git revert
+[13:03:49] rollback finished after 2s
+NAME                          READY   STATUS        RESTARTS   AGE
+uptime-api-6f55dc58cb-fb2wz   1/1     Running       0          3m55s
+uptime-api-6f9d7696b4-45gjk   0/1     Terminating   0          83s
+[13:03:49] ingress /healthz: HTTP 200
+[13:03:49] Tag now: sha-b8390c8 (expected sha-b8390c8)
