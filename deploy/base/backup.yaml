@@ -35,7 +35,9 @@ spec:
                 - -c
                 - |
                   set -eu
-                  f="uptime-$(date -u +%Y%m%dT%H%M%SZ).dump"
+                  # A freshly started pod can be blocked by the NetworkPolicy for a few seconds: wait for the database.
+                  for i in $(seq 1 30); do pg_isready -h db -U monitor -d monitor -t 2 && break; sleep 2; done
+                                    f="uptime-$(date -u +%Y%m%dT%H%M%SZ).dump"
                   pg_dump -h db -U monitor -d monitor -Fc -f "/backup/$f.tmp"
                   mv "/backup/$f.tmp" "/backup/$f"
                   find /backup -name 'uptime-*.dump' -mtime +7 -delete

@@ -23,7 +23,9 @@ spec:
             - -c
             - |
               set -eu
-              pg_restore -h db -U monitor -d monitor --clean --if-exists --no-owner "/backup/${BACKUP_FILE}"
+              # A freshly started pod can be blocked by the NetworkPolicy for a few seconds: wait for the database.
+              for i in $(seq 1 30); do pg_isready -h db -U monitor -d monitor -t 2 && break; sleep 2; done
+                            pg_restore -h db -U monitor -d monitor --clean --if-exists --no-owner "/backup/${BACKUP_FILE}"
               echo "RESTORED=${BACKUP_FILE}"
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
           volumeMounts: [{name: backup, mountPath: /backup, readOnly: true}]
