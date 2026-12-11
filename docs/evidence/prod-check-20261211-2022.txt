@@ -1,0 +1,12 @@
+# 2026-12-11T19:22:41Z prod /healthz:
+{"status":"ok","version":"sha-b8390c8"}
+
+# 4 monitors created, waiting 60s
+# checks per worker pod (the work is shared between the two workers):
+pod/uptime-worker-56c565d668-hvbgr: 10 checks
+pod/uptime-worker-56c565d668-qj4tb: 14 checks
+# prod status page:
+    <li><span>prod-a</span><strong class="up">UP</strong></li>
+    <li><span>prod-b</span><strong class="up">UP</strong></li>
+    <li><span>prod-c</span><strong class="up">UP</strong></li>
+    <li><span>prod-d</span><strong class="up">UP</strong></li>

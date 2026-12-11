@@ -1,0 +1,208 @@
+Collected at 2026-12-11T19:23:41Z
+Git commit: ebf848513fba05e3f56e29f4234e9864cb3140dc
+
+===== Tool versions =====
+Docker version 28.1.1, build 4eba377
+Client Version: v1.37.4
+k3d version v5.9.0
+OpenTofu v1.13.11
+
+===== CI: latest runs on main =====
+21 ci success 2026-12-11T19:15:07Z Merge pull request #12 from warrytheguide/promote/sha-b8390c8
+
+Release
+1 promote-to-prod success 2026-12-11T19:12:28Z evidence: rollback drill [skip ci]
+19 ci success 2026-12-11T12:51:53Z backup/restore: wait for database (NetworkPolicy applies to new pods w
+18 ci success 2026-12-11T12:19:48Z argocd: server-side diff for monitoring (k8s 1.35 status fields unknow
+17 ci success 2026-12-11T12:16:05Z evidence: text-based evidence collection script
+16 ci success 2026-12-10T18:30:35Z docker: apply Debian security updates, remove pip from runtime image
+15 ci failure 2026-12-10T18:28:38Z ci: print the Trivy report in the job log
+14 ci failure 2026-12-10T18:23:11Z ci: use trivy-action v0.36.0 (old tags removed after supply chain inci
+6 pip in /. - Update #1777035966 success 2026-12-10T14:53:49Z gitleaks: allow encrypted SealedSecret manifests, keep default rules
+5 github_actions in /. - Update #1777035958 success 2026-12-10T14:53:49Z gitleaks: allow encrypted SealedSecret manifests, keep default rules
+4 docker in /. - Update #1777035953 success 2026-12-10T14:53:49Z gitleaks: allow encrypted SealedSecret manifests, keep default rules
+11 ci failure 2026-12-10T13:39:56Z gitleaks: allow encrypted SealedSecret manifests, keep default rules
+
+===== CI: jobs, steps and artifacts of the latest successful run =====
+run id: 48856160619
+test success
+    success Set up job
+    success Initialize containers
+    success Run actions/checkout@v4
+    success Run actions/setup-python@v5
+    success Run pip install -r requirements-dev.txt
+    success Run ruff check .
+    success Run ruff format --check .
+    success Run pytest -v --junitxml=junit.xml
+    success Run actions/upload-artifact@v4
+    success Post Run actions/setup-python@v5
+    success Post Run actions/checkout@v4
+    success Stop containers
+    success Complete job
+secrets success
+    success Set up job
+    success Run actions/checkout@v4
+    success Run gitleaks/gitleaks-action@v2
+    success Post Run actions/checkout@v4
+    success Complete job
+manifests success
+    success Set up job
+    success Run actions/checkout@v4
+    success Install kubeconform
+    success Render and validate overlays
+    success Run actions/upload-artifact@v4
+    success Post Run actions/checkout@v4
+    success Complete job
+image success
+    success Set up job
+    success Run actions/checkout@v4
+    success Run echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+    success Run docker/setup-buildx-action@v3
+    success Build (local, for scanning)
+    success Vulnerability scan (fails on fixable HIGH/CRITICAL)
+    success Show vulnerability report
+    success Misconfiguration scan (report only)
+    success SBOM (SPDX)
+    success Run actions/upload-artifact@v4
+    success Run docker/login-action@v3
+    success Push (main only, after a clean scan)
+    success Post Push (main only, after a clean scan)
+    success Post Run docker/login-action@v3
+    success Post Misconfiguration scan (report only)
+    success Post Vulnerability scan (fails on fixable HIGH/CRITICAL)
+    success Post Build (local, for scanning)
+    success Post Run docker/setup-buildx-action@v3
+    success Post Run actions/checkout@v4
+    success Complete job
+deploy-staging success
+    success Set up job
+    success Run actions/checkout@v4
+    success Set staging image tag
+    success Post Run actions/checkout@v4
+    success Complete job
+artifact: security-reports 4121 bytes
+artifact: test-report 857 bytes
+artifact: sbom.spdx.json 318790 bytes
+artifact: gitleaks-results.sarif 6788 bytes
+artifact: warrytheguide~uptime-monitor~8TV982.dockerbuild 31797 bytes
+artifact: rendered-manifests 8317 bytes
+artifact: warrytheguide~uptime-monitor~K3BFPT.dockerbuild 32534 bytes
+
+===== GitOps: Argo CD applications =====
+NAME             SYNC STATUS   HEALTH STATUS
+logging          Synced        Healthy
+monitoring       Synced        Healthy
+root             Synced        Healthy
+uptime-prod      Synced        Healthy
+uptime-staging   Synced        Healthy
+
+===== Staging: pods =====
+NAME                             READY   STATUS      RESTARTS   AGE     IP           NODE                  NOMINATED NODE   READINESS GATES
+db-0                             1/1     Running     0          7h13m   10.42.0.28   k3d-uptime-agent-0    <none>           <none>
+db-backup-29950140-nmc6q         0/1     Completed   0          143m    10.42.0.52   k3d-uptime-agent-0    <none>           <none>
+db-backup-29950200-gvmsg         0/1     Completed   0          83m     10.42.0.55   k3d-uptime-agent-0    <none>           <none>
+db-backup-29950260-8xphz         0/1     Completed   0          23m     10.42.0.57   k3d-uptime-agent-0    <none>           <none>
+db-restore-crkp4-j9nwm           0/1     Completed   0          6h31m   10.42.0.40   k3d-uptime-agent-0    <none>           <none>
+uptime-api-7f7f4b9484-ptkkp      1/1     Running     0          2m51s   10.42.1.28   k3d-uptime-server-0   <none>           <none>
+uptime-worker-5c9f86b554-c7fhr   1/1     Running     0          2m51s   10.42.0.60   k3d-uptime-agent-0    <none>           <none>
+
+===== Staging: deployed image tags =====
+NAME            IMAGE                                              READY
+uptime-api      ghcr.io/warrytheguide/uptime-monitor:sha-21b9262   1
+uptime-worker   ghcr.io/warrytheguide/uptime-monitor:sha-21b9262   1
+
+===== Staging: rollout history =====
+deployment.apps/uptime-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+5         <none>
+6         <none>
+7         <none>
+
+
+===== Staging: secret keys (values are not printed) =====
+['API_KEY', 'DATABASE_URL', 'POSTGRES_PASSWORD']
+
+===== Prod: pods =====
+NAME                             READY   STATUS      RESTARTS   AGE
+db-0                             1/1     Running     0          7h13m
+db-backup-29950140-tsgzb         0/1     Completed   0          143m
+db-backup-29950200-6qkvj         0/1     Completed   0          83m
+db-backup-29950260-brsn2         0/1     Completed   0          23m
+uptime-api-6f55dc58cb-vqg2n      1/1     Running     0          8m13s
+uptime-api-6f55dc58cb-wz9bf      1/1     Running     0          8m9s
+uptime-worker-56c565d668-hvbgr   1/1     Running     0          8m10s
+uptime-worker-56c565d668-qj4tb   1/1     Running     0          8m13s
+
+===== Monitoring: pods =====
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          7h14m
+monitoring-grafana-555c48-8qrjw                          3/3     Running   0          7h14m
+monitoring-kube-prometheus-operator-54c8dbbbf5-ljwk9     1/1     Running   0          7h14m
+monitoring-kube-state-metrics-d5fbbd4b7-qlrwz            1/1     Running   0          7h14m
+monitoring-prometheus-node-exporter-89f7z                1/1     Running   0          7h14m
+monitoring-prometheus-node-exporter-hrqqz                1/1     Running   0          7h14m
+prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          7h14m
+
+===== Logging: pods =====
+NAME                  READY   STATUS    RESTARTS   AGE
+loki-0                1/1     Running   0          7h14m
+loki-promtail-mdnq8   1/1     Running   0          7h14m
+loki-promtail-vk682   1/1     Running   0          7h14m
+
+===== Staging: /metrics =====
+# HELP uptime_monitor_monitors Monitors by current status.
+# TYPE uptime_monitor_monitors gauge
+uptime_monitor_monitors{status="up"} 5
+uptime_monitor_monitors{status="down"} 1
+uptime_monitor_monitors{status="unknown"} 0
+# HELP uptime_monitor_checks_total Checks performed, by result.
+# TYPE uptime_monitor_checks_total counter
+uptime_monitor_checks_total{result="ok"} 3864
+uptime_monitor_checks_total{result="fail"} 2288
+# HELP uptime_monitor_check_lag_seconds How late the most overdue monitor is (0 when nothing is overdue).
+# TYPE uptime_monitor_check_lag_seconds gauge
+uptime_monitor_check_lag_seconds 0
+# HELP uptime_monitor_notifications_total Notifications by delivery state.
+# TYPE uptime_monitor_notifications_total gauge
+uptime_monitor_notifications_total{state="pending"} 1
+uptime_monitor_notifications_total{state="sent"} 0
+uptime_monitor_notifications_total{state="failed"} 0
+# HELP uptime_monitor_open_incidents Currently open incidents.
+# TYPE uptime_monitor_open_incidents gauge
+uptime_monitor_open_incidents 1
+# HELP uptime_monitor_build_info Application version.
+# TYPE uptime_monitor_build_info gauge
+uptime_monitor_build_info{version="sha-21b9262"} 1
+
+
+===== Prometheus: SLIs and firing alerts =====
+query: uptime:check_lag_ok
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"uptime:check_lag_ok","namespace":"uptime-staging"},"value":[1797017026.436,"1"]},{"metric":{"__name__":"uptime:check_lag_ok","namespace":"uptime-prod"},"value":[1797017026.436,"1"]}]}}
+query: uptime:api_available
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"uptime:api_available","namespace":"uptime-prod"},"value":[1797017026.614,"1"]},{"metric":{"__name__":"uptime:api_available","namespace":"uptime-staging"},"value":[1797017026.614,"1"]}]}}
+query: uptime:notification_delivery_ratio
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"uptime:notification_delivery_ratio","namespace":"uptime-staging"},"value":[1797017026.790,"NaN"]},{"metric":{"__name__":"uptime:notification_delivery_ratio","namespace":"uptime-prod"},"value":[1797017026.790,"NaN"]}]}}
+query: avg_over_time(uptime:api_available[1h])
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"namespace":"uptime-prod"},"value":[1797017026.975,"0.12605042016806722"]},{"metric":{"namespace":"uptime-staging"},"value":[1797017026.975,"1"]}]}}
+query: ALERTS{alertstate="firing"}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"ALERTS","alertname":"Watchdog","alertstate":"firing","severity":"none"},"value":[1797017027.154,"1"]},{"metric":{"__name__":"ALERTS","alertname":"UptimeAvailabilityFastBurn","alertstate":"firing","namespace":"uptime-prod","severity":"critical"},"value":[1797017027.154,"1"]}]}}
+
+===== Staging: worker log (structured JSON, last 15 lines) =====
+{"ts": "2026-12-11T19:22:50.166156+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 65, "event": null}
+{"ts": "2026-12-11T19:22:57.264905+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 4, "ok": true, "latency_ms": 90, "event": null}
+{"ts": "2026-12-11T19:22:58.339488+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 5, "ok": true, "latency_ms": 69, "event": null}
+{"ts": "2026-12-11T19:22:58.409117+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 6, "ok": true, "latency_ms": 64, "event": null}
+{"ts": "2026-12-11T19:23:00.795244+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 2, "ok": false, "latency_ms": 379, "event": null}
+{"ts": "2026-12-11T19:23:00.904563+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 104, "event": null}
+{"ts": "2026-12-11T19:23:11.394743+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 2, "ok": false, "latency_ms": 480, "event": null}
+{"ts": "2026-12-11T19:23:11.467310+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 67, "event": null}
+{"ts": "2026-12-11T19:23:21.971791+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 2, "ok": false, "latency_ms": 494, "event": null}
+{"ts": "2026-12-11T19:23:22.039166+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 62, "event": null}
+{"ts": "2026-12-11T19:23:32.394012+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 2, "ok": false, "latency_ms": 344, "event": null}
+{"ts": "2026-12-11T19:23:32.475047+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 75, "event": null}
+{"ts": "2026-12-11T19:23:38.544585+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 3, "ok": true, "latency_ms": 62, "event": null}
+{"ts": "2026-12-11T19:23:42.947140+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 2, "ok": false, "latency_ms": 396, "event": null}
+{"ts": "2026-12-11T19:23:43.020104+00:00", "level": "INFO", "logger": "worker", "msg": "check done", "monitor_id": 1, "ok": true, "latency_ms": 68, "event": null}
