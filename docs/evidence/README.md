@@ -1,16 +1,11 @@
-# Bizonyítékok gyűjtése
+# Bizonyítékok
 
-A beadáshoz ide kell tenni a valódi futások eredményeit. Egy fájl se legyen kitalált: a képernyőképek és naplók
-a saját futtatásból származzanak.
+Szöveges bizonyítékok, mind valódi parancskimenet. Képernyőképet nem használunk.
 
-| Mit | Hogyan szerezd meg | Fájlnév |
+| Mit bizonyít | Fájl | Előállítás |
 |---|---|---|
-| Zöld CI futás (teszt, vizsgálatok) | GitHub Actions oldal képernyőképe, link a README-be | `ci-run.png` |
-| Trivy- és SBOM-jelentés | a futás „Artifacts” részéből letöltve | `security-reports/`, `sbom.spdx.json` |
-| Hibás teszt vagy blokkolt build (ha volt) | képernyőkép, a javítás commitja | `ci-failure-*.png` |
-| Argo CD: staging és prod `Synced / Healthy` | képernyőkép | `argocd.png` |
-| Grafana dashboard és SLO-panelek | képernyőkép leállás közben és után | `grafana-*.png` |
-| Riasztás tüzelése | Prometheus → Alerts, képernyőkép (pl. a worker leállításakor) | `alert-*.png` |
-| Naplók Loki-ban | Grafana Explore, `{namespace="uptime-staging"}` | `logs.png` |
-| Helyreállítási próba | `scripts/recovery-drill.sh` kimenete | `recovery-drill-*.log` |
-| Hibás kiadás visszavonása | `kubectl get pods -w` kimenet + a revert commit | `rollback-*.txt` |
+| Helyi működés (3 folyamat, naplók) | `local-worker.log`, `local-tests.log` | `docker compose logs worker`, `make test` |
+| CI futások, jobok, artifactok; GitOps állapot; metrikák, SLI-k, riasztások, strukturált naplók | `collected-<dátum>.txt` | `scripts/collect-evidence.sh` |
+| Adatbázis-helyreállítási próba | `recovery-drill-<dátum>.log` | `scripts/recovery-drill.sh staging \| tee docs/evidence/recovery-drill-$(date +%Y%m%d-%H%M).log` |
+| Hibás kiadás visszavonása | `rollback-<dátum>.txt` | docs/recovery.md, B próba, a parancsok kimenetével |
+| Sérülékenységi jelentés, SBOM | GitHub Actions artifactok (`security-reports`, `sbom.spdx.json`) | a CI minden futásán automatikusan |
