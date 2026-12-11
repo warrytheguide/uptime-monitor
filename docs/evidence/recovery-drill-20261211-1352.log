@@ -1,0 +1,15 @@
+[12:52:22] 1. Seed data
+[12:52:23] monitors before: 6
+[12:52:23] 2. Backup
+job.batch/drill-backup-1796993543 condition met
+[12:52:29] backup file: uptime-20261211T125226Z.dump (6s)
+[12:52:29] 3. Disaster: all monitor data deleted
+[12:52:31] monitors after disaster: 0
+[12:52:31] 4. Restore
+job.batch/db-restore-crkp4 condition met
+db:5432 - no response
+db:5432 - accepting connections
+RESTORED=uptime-20261211T125226Z.dump
+[12:52:36] 5. Verify
+[12:52:36] monitors after restore: 6
+[12:52:36] RESULT: OK (restore took 5s, measured RTO for the data layer)
