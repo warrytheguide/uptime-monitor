@@ -10,14 +10,14 @@ health() { curl -s -o /dev/null -w '%{http_code}' -H 'Host: staging.localtest.me
 show() { kubectl -n "$ns" get pods -l app.kubernetes.io/name=uptime-api; log "ingress /healthz: HTTP $(health)"; }
 refresh() { kubectl -n argocd annotate application uptime-staging argocd.argoproj.io/refresh=hard --overwrite >/dev/null; }
 
-[ -z "$(git status --porcelain)" ] || { echo "working tree not clean"; exit 1; }
-git pull --rebase -q
+[ -z "$(git status --porcelain --untracked-files=no -- . ':!docs/evidence')" ] || { echo "working tree not clean"; exit 1; }
+git pull --rebase --autostash -q
 good=$(grep -oP 'newTag: \K\S+' "$file")
 log "0. State before the drill: image tag $good"; show
 
 log "1. Push a broken release (image tag that does not exist)"
 sed -i "s|newTag: .*|newTag: sha-0000000|" "$file"
-git commit -qam "drill: broken release sha-0000000 [skip ci]"
+git commit -q -m "drill: broken release sha-0000000 [skip ci]" -- "$file"
 git push -q
 t0=$(date +%s); refresh
 for i in 1 2 3 4 5 6 7 8; do sleep 10; log "after $(( $(date +%s) - t0 ))s"; show; done
