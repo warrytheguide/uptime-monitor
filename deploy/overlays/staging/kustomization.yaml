@@ -8,7 +8,7 @@ labels:
   - pairs: {app.kubernetes.io/instance: staging}
 images:
   - name: ghcr.io/warrytheguide/uptime-monitor
-    newTag: sha-4156c75
+    newTag: sha-3f0d4dd
 replicas:
   - {name: uptime-api, count: 1}
   - {name: uptime-worker, count: 1}
